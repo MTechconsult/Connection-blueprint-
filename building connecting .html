@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Building Connections From Zero | MTech Concept Solutions</title>
+<meta name="description" content="A practical guide to meeting the right people and finding job opportunities, online and offline, even if you feel you know no one.">
+<meta name="theme-color" content="#07122b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307122b'/%3E%3Ccircle cx='50' cy='50' r='13' fill='%23f0c75e'/%3E%3Ccircle cx='22' cy='28' r='7' fill='%23c9962e'/%3E%3Ccircle cx='80' cy='30' r='7' fill='%23c9962e'/%3E%3Ccircle cx='62' cy='82' r='7' fill='%23c9962e'/%3E%3Cpath d='M22 28L50 50L80 30M50 50L62 82' stroke='%23f0c75e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050d20;--navy:#07122b;--navy2:#0c1d44;--gold:#f0c75e;--gold2:#c9962e;--cream:#f7ecd0;--mist:#aab6d3;--line:rgba(240,199,94,.22);--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:#e9eefc;line-height:1.65;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:110px 0;position:relative}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;color:#fff}
+h2{font-size:clamp(30px,4.4vw,52px);max-width:18ch;font-weight:800}
+.lead{color:var(--mist);max-width:56ch;margin-top:18px}
+.gold{background:linear-gradient(100deg,#b8861f,#f0c75e 35%,#fff3c4 50%,#f0c75e 65%,#b8861f);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;padding:14px 0;transition:.4s;backdrop-filter:blur(0)}
+nav.s{background:rgba(5,13,32,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--cream)}
+
+/* glossy button */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 34px;border-radius:999px;font-weight:700;color:#2a1c00;font-size:17px;overflow:hidden;isolation:isolate;
+background:linear-gradient(180deg,#fff0b8 0%,#f0c75e 38%,#c9962e 100%);
+box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 6px rgba(120,80,0,.35),0 10px 30px rgba(240,199,94,.28),0 2px 0 #8a6516;transition:transform .25s,box-shadow .25s}
+.btn::after{content:"";position:absolute;top:-30%;left:-60%;width:40%;height:160%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:shine 4.2s ease-in-out infinite;z-index:-1}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 6px rgba(120,80,0,.35),0 16px 44px rgba(240,199,94,.45),0 2px 0 #8a6516}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn.sm{padding:10px 22px;font-size:14px}
+.btn svg{transition:transform .25s}.btn:hover svg{transform:translateX(5px)}
+.pulse{animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,199,94,.55)}70%,100%{box-shadow:0 0 0 22px rgba(240,199,94,0)}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 80px;background:radial-gradient(1200px 700px at 75% 20%,#12296a 0%,var(--navy) 45%,var(--ink) 100%)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,76px);font-weight:800;letter-spacing:-.02em}
+.hero p.lead{font-size:19px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:34px}
+.hero small{color:var(--mist);font-size:14px}
+.in{opacity:0;transform:translateY(26px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* book */
+.stage{perspective:1100px;display:grid;place-items:center}
+.book{width:min(320px,70vw);aspect-ratio:3/4.2;border-radius:6px 14px 14px 6px;position:relative;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(4deg);transition:transform .15s;
+background:linear-gradient(145deg,#0f2a66,#07122b 60%);border:1px solid var(--line);box-shadow:-18px 30px 60px rgba(0,0,0,.6),0 0 80px rgba(240,199,94,.14);padding:34px 20px;container-type:inline-size;display:flex;align-items:stretch;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px}}
+.book::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);transform:translateX(-100%);animation:glint 5s ease-in-out infinite 1.5s}
+@keyframes glint{60%,100%{transform:translateX(100%)}}
+.book::after{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent)}
+.book i{font-style:normal;font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.book b{display:block;width:100%;text-align:center;font-family:var(--serif);font-size:8.4cqw;line-height:1.08;color:#fff;margin:18px 0 6px;overflow-wrap:normal}
+.book b span{color:var(--gold);display:block}
+.book hr{border:0;height:2px;background:var(--gold2);width:60%;margin:14px auto}
+.book em{font-style:normal;font-size:11px;color:var(--mist)}
+
+/* stats */
+.stats{padding:0;margin-top:-1px;background:var(--navy);border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:38px 10px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border:0}
+.stat b{font-family:var(--serif);font-size:clamp(34px,5vw,56px);color:var(--gold);display:block;line-height:1}
+.stat span{font-size:14px;color:var(--mist)}
+
+/* belief */
+.pairs{margin-top:54px;display:grid;gap:18px}
+.pair{display:grid;grid-template-columns:1fr 60px 1.3fr;align-items:center;gap:14px}
+.myth,.truth{padding:24px 28px;border-radius:20px}
+.myth{background:rgba(255,255,255,.04);border:1px dashed rgba(170,182,211,.35);color:var(--mist);font-style:italic;transition:.5s}
+.truth{background:linear-gradient(160deg,rgba(240,199,94,.14),rgba(240,199,94,.03));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);color:#fff}
+.pair .arr{text-align:center;color:var(--gold);font-size:26px}
+.pair.v .myth{opacity:.55;transition-delay:.9s;text-decoration:line-through;text-decoration-color:var(--gold2)}
+
+/* reframe */
+.reframe{background:linear-gradient(180deg,var(--ink),var(--navy2) 50%,var(--ink))}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.card{position:relative;padding:34px 28px;border-radius:24px;background:linear-gradient(170deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 50px rgba(0,0,0,.35);overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 200px at var(--mx,50%) var(--my,0),rgba(240,199,94,.2),transparent 70%);opacity:0;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:rgba(240,199,94,.6)}.card:hover::before{opacity:1}
+.card h3{font-size:24px;margin-bottom:10px;position:relative}.card p{color:var(--mist);position:relative;font-size:16px}
+.ico{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(180deg,#fff0b8,#c9962e);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 8px 20px rgba(240,199,94,.3);position:relative}
+.ico svg{width:24px;fill:none;stroke:#2a1c00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.quote{margin-top:60px;padding:40px;border-radius:26px;text-align:center;border:1px solid var(--line);background:rgba(240,199,94,.06);font-family:var(--serif);font-size:clamp(22px,3vw,34px);color:#fff;line-height:1.3}
+
+/* inside */
+.inside{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:18px;color:#fff}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:26px;line-height:1;transition:transform .35s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mist);margin-top:10px;font-size:16px;animation:in .5s forwards;opacity:0}
+.stick{position:sticky;top:110px}
+
+/* plan */
+.plan{background:var(--navy)}
+.weeks{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.wk{padding:28px 24px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.35s}
+.wk:hover{background:rgba(240,199,94,.08);transform:translateY(-6px)}
+.wk b{font-family:var(--serif);color:var(--gold);font-size:15px;display:block;margin-bottom:6px}
+.wk h3{font-size:21px;margin-bottom:10px}.wk p{font-size:15px;color:var(--mist)}
+
+.blur{display:block;filter:blur(5.5px);user-select:none;color:var(--mist);margin-top:8px;font-size:15px}
+.q{display:block;font-weight:700;color:#fff;line-height:1.4}
+.lk{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-style:normal;font-size:13px;font-weight:700;color:var(--gold)}
+.pair:hover .truth{border-color:rgba(240,199,94,.65);transform:translateX(6px)}.truth{transition:.35s}
+details p.blur{animation:none;opacity:1}
+/* who */
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.chip{padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);transition:.3s;color:var(--cream)}
+.chip:hover{background:var(--gold);color:#2a1c00;transform:translateY(-3px)}
+
+/* msg */
+.msg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.phone{padding:26px;border-radius:26px;background:linear-gradient(160deg,#10285e,#08142f);border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+.phone small{color:var(--gold);font-weight:700;font-size:13px}
+.phone p{margin-top:14px;min-height:80px;color:#fff;font-size:16px}
+.phone p::after{content:"|";color:var(--gold);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* honest */
+.honest{padding:70px 0}
+.honest .box{padding:38px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.035);display:flex;gap:26px;align-items:flex-start}
+.honest .box>b{font-family:var(--serif);font-size:40px;color:var(--gold);line-height:1}
+.honest p{color:var(--mist)}.honest h3{margin-bottom:8px;font-size:24px}
+
+/* final */
+.final{text-align:center;background:radial-gradient(800px 420px at 50% 100%,#17348a 0%,transparent 70%),var(--ink);overflow:hidden}
+.final h2{margin-inline:auto;max-width:20ch}.final .lead{margin-inline:auto}
+.final .btn{margin-top:38px;font-size:19px;padding:20px 44px}
+footer{padding:34px 0 90px;text-align:center;color:var(--mist);font-size:13px;border-top:1px solid var(--line)}
+
+/* sticky mobile bar */
+.bar{position:fixed;inset:auto 0 0;z-index:60;padding:12px 4% calc(12px + env(safe-area-inset-bottom));background:rgba(5,13,32,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s;display:none}
+.bar.on{transform:none}.bar .btn{width:100%}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.v{opacity:1;transform:none}
+
+@media(max-width:900px){
+ section{padding:80px 0}body{font-size:16px}
+ .hero .wrap,.inside,.msg{grid-template-columns:1fr;gap:40px}
+ .stage{order:-1}.book{width:min(230px,60vw)}.hero{padding-top:110px}
+ .stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}
+ .pair{grid-template-columns:1fr}.pair .arr{transform:rotate(90deg)}
+ .three,.weeks{grid-template-columns:1fr}
+ .stick{position:static}.honest .box{flex-direction:column}
+ .bar{display:block}nav .btn{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.in{opacity:1;transform:none}.book{translate:0 0}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap"><a class="brand" href="#top">MTECH CONCEPT SOLUTIONS</a><a class="btn sm" data-buy href="#">Get the ebook</a></div></nav>
+
+<header class="hero" id="top">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+ <div>
+  <p class="in" style="animation-delay:.1s;color:var(--gold);font-weight:700;font-size:14px;margin-bottom:18px">For students, graduates and job seekers</p>
+  <h1 class="in" style="animation-delay:.25s">You do not need to know someone. You need to <span class="gold">start meeting people.</span></h1>
+  <p class="lead in" style="animation-delay:.5s">Everyone who seems to "know someone" started exactly where you are now. This guide opens the door they walked through.</p>
+  <div class="cta in" style="animation-delay:.75s">
+   <a class="btn pulse" data-buy href="#">Get Building Connections From Zero <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <small>Instant digital download via Selar</small>
+  </div>
+ </div>
+ <div class="stage in" style="animation-delay:.6s"><div class="book" id="book"><i>A PRACTICAL NETWORKING &amp; CAREER GUIDE</i><b>BUILDING<br>CONNECTIONS<span>FROM ZERO</span></b><hr><em>How to network, meet the right people and discover job opportunities, online and offline</em></div></div>
+</div>
+</header>
+
+<div class="stats"><div class="wrap">
+ <div class="stat"><b data-n="13">0</b><span>step-by-step chapters</span></div>
+ <div class="stat"><b data-n="30">0</b><span>day action plan</span></div>
+ <div class="stat"><b data-n="10">0</b><span>message templates</span></div>
+ <div class="stat"><b data-n="3">0</b><span>ready checklists</span></div>
+</div></div>
+
+<section>
+<div class="wrap">
+ <h2 class="rv">It hurts when others hear about the opening first</h2>
+ <p class="lead rv">You send applications and wait. Then you learn someone else already knew about the job. It can feel like a door you were never meant to open. But look closer at what happened.</p>
+ <div class="pairs">
+  <div class="pair rv"><div class="myth">"I do not know anybody important."</div><div class="arr">&rarr;</div><div class="truth"><b class="q">Why do some people hear about openings first, and it has nothing to do with who they know?</b><span class="blur">The answer is simpler than you think, and you can start it today.</span><em class="lk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> Inside Chapter 1</em></div></div>
+  <div class="pair rv"><div class="myth">"Others got in because of family."</div><div class="arr">&rarr;</div><div class="truth"><b class="q">The same thing happens whether a link comes from family, a friend or you. What is it?</b><span class="blur">The answer is simpler than you think, and you can start it today.</span><em class="lk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> Inside Chapter 2</em></div></div>
+  <div class="pair rv"><div class="myth">"Networking is only for confident people."</div><div class="arr">&rarr;</div><div class="truth"><b class="q">What do quiet people do that makes others remember them?</b><span class="blur">The answer is simpler than you think, and you can start it today.</span><em class="lk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> Inside Chapter 5</em></div></div>
+  <div class="pair rv"><div class="myth">"Strangers will not reply to me."</div><div class="arr">&rarr;</div><div class="truth"><b class="q">What one line changes how a stranger sees your first message?</b><span class="blur">The answer is simpler than you think, and you can start it today.</span><em class="lk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> Inside Chapter 12</em></div></div>
+ </div>
+</div>
+</section>
+
+<section class="reframe">
+<div class="wrap">
+ <h2 class="rv">A connection is a connection, however it begins</h2>
+ <p class="lead rv">Same word, same result. So why do some people seem to get all of it?</p>
+ <div class="three">
+  <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg></div><h3>Through family and friends</h3><p>Your next opportunity may already be in your phone. You will learn how to reach out to those people with confidence.</p></div>
+  <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Through people you meet</h3><p>Some people leave every event with a door opened. You will learn how to leave with real contacts, even if you are shy.</p></div>
+  <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><h3>Directly, by you</h3><p>No special name. No introduction. Just you. By the end, you will know how to send a message people actually reply to.</p></div>
+ </div>
+ <div class="quote rv">Every connection you have today began with one conversation. <span class="gold">Your next one can too.</span></div>
+</div>
+</section>
+
+<section>
+<div class="wrap inside">
+ <div class="stick rv">
+  <h2>The questions this guide answers</h2>
+  <p class="lead">Thirteen chapters in simple English. Each one ends with an action step. These are the questions they answer.</p>
+  <a class="btn" style="margin-top:30px" data-buy href="#">Get the ebook</a>
+ </div>
+ <div class="rv">
+  <details open><summary>Who in your life could point you to an opening, and have you asked them?</summary><p>You will be able to name the people already around you who can point you to openings, and reach out to them with confidence.</p><p><em class="lk">Answered in Chapters 2 and 3</em></p></details>
+  <details><summary>What do you say in the first minute that makes people want to help?</summary><p>You will be able to introduce yourself in a way that makes people want to help.</p><p><em class="lk">Answered in Chapters 3 and 7</em></p></details>
+  <details><summary>Which online groups are worth your time, and which ones are traps?</summary><p>You will be able to pick online groups worth your time and avoid the ones to stay away from.</p><p><em class="lk">Answered in Chapter 4</em></p></details>
+  <details><summary>How do you walk into a room of strangers and leave with a real contact?</summary><p>You will be able to walk into a room of strangers and leave with real contacts, even if you are shy.</p><p><em class="lk">Answered in Chapters 5 and 6</em></p></details>
+  <details><summary>How do you follow up without becoming a disturbance?</summary><p>You will be able to follow up politely and stay on people's minds without being a disturbance.</p><p><em class="lk">Answered in Chapter 9</em></p></details>
+  <details><summary>How do you ask for a referral without sounding desperate?</summary><p>You will be able to ask for a referral clearly and respectfully.</p><p><em class="lk">Answered in Chapter 8</em></p></details>
+  <details><summary>How do you spot a fake job offer before it costs you?</summary><p>You will be able to spot fake job offers before they cost you.</p><p><em class="lk">Answered in Chapter 10</em></p></details>
+  <details><summary>What do you do on day 1, day 15 and day 30?</summary><p>You will be able to follow a simple plan for 30 days, one small action a day.</p><p><em class="lk">Answered in Chapter 11</em></p></details>
+ </div>
+</div>
+</section>
+
+<section class="plan">
+<div class="wrap">
+ <h2 class="rv">A clear 30-day plan, one small action a day</h2>
+ <p class="lead rv">No guessing what to do next. Each day has a task you can finish and tick off.</p>
+ <div class="weeks">
+  <div class="wk rv"><b>Week 1</b><h3>Discover your direction</h3><p>Starting with nothing? By Day 7 you will have a clear introduction and your first contacts lined up.</p></div>
+  <div class="wk rv"><b>Week 2</b><h3>Start building connections</h3><p>Nervous about the first conversation? By Day 14 you will have started real ones.</p></div>
+  <div class="wk rv"><b>Week 3</b><h3>Grow relationships</h3><p>Strangers begin to feel like contacts. By Day 21 you will have relationships taking shape.</p></div>
+  <div class="wk rv"><b>Week 4</b><h3>Create opportunities</h3><p>By Day 30 you will have applied with a clear plan and people who know your direction.</p></div>
+ </div>
+</div>
+</section>
+
+<section>
+<div class="wrap msg">
+ <div class="rv">
+  <h2>The first message is the hardest. Here is how it starts.</h2>
+  <p class="lead">Ten message templates cover new contacts, old classmates, events, follow ups and referral questions. You only see the opening line here.</p>
+  <div class="chips"><span class="chip">Students</span><span class="chip">Fresh graduates</span><span class="chip">Job seekers</span><span class="chip">Career changers</span><span class="chip">Working professionals</span></div>
+ </div>
+ <div class="phone rv"><small>Sample follow up message</small><p id="typed" data-t="Hello [Name], it was a pleasure meeting you at [event]. I appreciated our conversation about [topic]."></p><p class="blur" style="min-height:0;margin-top:6px">Thank you for sharing your perspective. The line that follows is what makes people reply.</p><em class="lk" style="margin-top:14px;display:inline-flex">Full template inside Chapter 12</em></div>
+</div>
+</section>
+
+<section class="honest">
+<div class="wrap"><div class="box rv"><b>&#10022;</b><div><h3>An honest note before you buy</h3><p>This ebook does not promise a job, an interview or a referral. Results also depend on your skills, experience and the hiring needs of employers. What it gives you is a clear way to meet the right people, communicate well and be ready when an opportunity shows up.</p></div></div></div>
+</section>
+
+<section>
+<div class="wrap">
+ <h2 class="rv">Questions you may have</h2>
+ <div style="margin-top:40px;max-width:760px" class="rv">
+  <details><summary>I really do not know anyone. Is this still for me?</summary><p>Yes. The guide is written for people starting with little or nothing.</p></details>
+  <details><summary>I am shy. Can I still network?</summary><p>Yes. There is a full section written for quiet and nervous people.</p></details>
+  <details><summary>Will this get me a job?</summary><p>No guide can promise that. It helps you prepare and puts you in the right rooms. Results depend on you and on hiring needs.</p></details>
+  <details><summary>Is it for Nigeria only?</summary><p>No. The steps work anywhere, online and offline.</p></details>
+  <details><summary>How do I get it?</summary><p>Tap the button, complete your purchase on Selar and download the ebook straight away.</p></details>
+ </div>
+</div>
+</section>
+
+<section class="final">
+<div class="wrap">
+ <h2 class="rv">Your next opportunity may begin with one conversation</h2>
+ <p class="lead rv">You may be starting with few connections today. You do not have to stay that way. The answers are waiting in the first chapter.</p>
+ <a class="btn pulse rv" data-buy href="#">Get Building Connections From Zero <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</section>
+
+<footer><div class="wrap">&copy; 2026 MTech Concept Solutions. All rights reserved.<br>Educational resource. It does not guarantee employment, referrals or interviews.</div></footer>
+
+<div class="bar" id="bar"><a class="btn" data-buy href="#">Get the ebook</a></div>
+
+<script>
+/* 1. PASTE YOUR SELAR LINK HERE */
+const SELAR_LINK="https://selar.com/427dx3176v";
+document.querySelectorAll('[data-buy]').forEach(a=>{a.href=SELAR_LINK;a.target="_blank";a.rel="noopener"});
+
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nav=document.getElementById('nav'),bar=document.getElementById('bar'),hero=document.getElementById('top');
+addEventListener('scroll',()=>{nav.classList.toggle('s',scrollY>40);bar.classList.toggle('on',scrollY>hero.offsetHeight*.6)},{passive:true});
+
+/* network canvas */
+(()=>{const c=document.getElementById('net'),x=c.getContext('2d');let w,h,p=[],m={x:-999,y:-999};
+const fit=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;p=Array.from({length:Math.min(70,w/16|0)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.5+Math.random()*2.5}))};
+fit();addEventListener('resize',fit);
+hero.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+(function t(){x.clearRect(0,0,w,h);
+p.forEach((a,i)=>{if(!rm){a.x+=a.vx;a.y+=a.vy}if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+ for(let j=i+1;j<p.length;j++){const b=p[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){x.strokeStyle=`rgba(240,199,94,${.28*(1-d/150)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+ const dm=Math.hypot(a.x-m.x,a.y-m.y);if(dm<190){x.strokeStyle=`rgba(255,243,196,${.6*(1-dm/190)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke()}
+ x.fillStyle='rgba(240,199,94,.85)';x.shadowColor='#f0c75e';x.shadowBlur=10;x.beginPath();x.arc(a.x,a.y,a.r,0,7);x.fill();x.shadowBlur=0});
+ if(!rm)requestAnimationFrame(t)})()})();
+
+/* book tilt */
+const bk=document.getElementById('book');
+if(!rm&&bk)hero.addEventListener('mousemove',e=>{const px=e.clientX/innerWidth-.5,py=e.clientY/innerHeight-.5;bk.style.transform=`rotateY(${-18+px*22}deg) rotateX(${4-py*16}deg)`});
+
+/* card glow follows pointer */
+document.querySelectorAll('.card').forEach(k=>k.addEventListener('mousemove',e=>{const r=k.getBoundingClientRect();k.style.setProperty('--mx',e.clientX-r.left+'px');k.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+/* reveal, count up, typing */
+const typed=document.getElementById('typed');let typedOnce=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('v');
+ if(e.target.classList.contains('phone')&&!typedOnce){typedOnce=true;const t=typed.dataset.t;let i=0;if(rm){typed.textContent=t}else(function k(){typed.textContent=t.slice(0,++i);if(i<t.length)setTimeout(k,28)})()}
+ io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+ document.querySelectorAll('[data-n]').forEach(n=>{const T=+n.dataset.n;if(rm){n.textContent=T;return}let i=0;const s=setInterval(()=>{n.textContent=++i;if(i>=T)clearInterval(s)},1100/T)});so.disconnect()}),{threshold:.5});
+so.observe(document.querySelector('.stats'));
+</script>
+</body>
+</html>
